@@ -1,3 +1,5 @@
+# Build Vim for Win32
+
 The purpose of this project is to build the latest version of [Vim](http://www.vim.org/) for Win32 quickly. I can now update Vim (under [Cygwin](http://cygwin.com/)) with
 
     ./sync_vim.sh
