@@ -43,7 +43,8 @@ I use the official Win32 build of Ruby 2.0:
 However, Ruby 2.0 does not seem to work well with Microsoft Visual C++. One has to create a *config.h* to use with Visual C++. Assuming the standard installation path and Visual Studio 2012, this is what one needs (from Cygwin Bash in the Vim root):
 
     mkdir /cygdrive/c/Ruby200/include/ruby-2.0.0/i386-mswin32_110
-    cp -p external/Ruby200/include/ruby-2.0.0/i386-mswin32_110/config.h /cygdrive/c/Ruby200/include/ruby-2.0.0/i386-mswin32_110/
+    cp -p external/Ruby200/include/ruby-2.0.0/i386-mswin32_110/ruby/config.h \
+       /cygdrive/c/Ruby200/include/ruby-2.0.0/i386-mswin32_110/ruby/
 
 ### XPM
 
