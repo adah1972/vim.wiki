@@ -2,7 +2,9 @@
 
 The purpose of this project is to build the latest version of [Vim](http://www.vim.org/) for Win32 quickly. I used to download the source code and then download and apply patches. With the Vim source code moving to GitHub, it really feel like a breeze.
 
-I used to build Vim with Visual Studio 2003 .NET. However, the **directx** feature of Vim requires a newer Visual C++ compiler. Without it, Unicode characters beyond the Basic Multilingual Plane (BMP) cannot be displayed. My experience also shows that there are some display refreshing problems with Vim on Windows, which do not occur when DirectX rendering is enabled. My current set-up is around Visual Studio 2012 (I have tested that it works with Visual Studio 2013 as well). If another Visual C++ compiler is used, you may need to adjust [build.bat](https://github.com/adah1972/vim/blob/wyw-win32-build/src/build.bat).
+I used to build Vim with Visual Studio 2003 .NET. However, the **directx** feature of Vim requires a newer Visual C++ compiler. Without it, Unicode characters beyond the Basic Multilingual Plane (BMP) cannot be displayed. My experience also shows that there are some display refreshing problems with Vim on Windows, which do not occur when DirectX rendering is enabled. My current set-up is around Visual Studio 2012 (I have tested that it works with Visual Studio 2013 as well). If another Visual C++ compiler is used, you may need to adjust [build.bat][1].
+
+[1]: https://github.com/adah1972/vim/blob/wyw-win32-build/src/build.bat
 
 ## Set up the Source Repository
 
@@ -48,7 +50,7 @@ However, Ruby 2.0 does not seem to work well with Microsoft Visual C++. One has 
 
 ### XPM
 
-The XPM version I use is under the "external" directory of Vim root. My *build.bat* assumes *xpm.zip* is extracted to *C:\\Libraries*.
+The XPM version I use is under the "external" directory of Vim root. My [build.bat][1] assumes *xpm.zip* is extracted to *C:\\Libraries*.
 
 ## Synchronize and Build
 
