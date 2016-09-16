@@ -21,32 +21,37 @@ The upstream relationship needs to be set up separately:
 
 Of course, first you need the compiler, Visual Studio. There are other dependencies as well, and I will describe in this section.
 
-### Perl, Python, and Tcl
+### Perl, Python 2, and Tcl
 
-I use Perl 5.14, Python 2.7, Python 3.2, and Tcl 8.5. All of them are downloaded from [ActiveState](http://www.activestate.com/). The exact version numbers I use can be seen from the file names:
+I use Perl 5.24, Python 2.7, and Tcl 8.6. All of them are downloaded from [ActiveState](http://www.activestate.com/). The exact version numbers I use can be seen from the file names:
 
-* ActivePerl-5.14.4.1405-MSWin32-x86-296746.msi
-* ActivePython-2.7.2.5-win32-x86.msi
-* ActivePython-3.2.2.3-win32-x86.msi
-* ActiveTcl8.5.14.0.296777-win32-ix86-threaded.exe
+* ActivePerl-5.24.0.2400-MSWin32-x86-64int-300560.exe
+* ActivePython-2.7.10.12-win32-x86.msi
+* ActiveTcl8.6.4.1.299124-win32-ix86-threaded.exe
+
+### Python 3
+
+The Official Python 3.5.2 for Windows is used:
+
+* python-3.5.2.exe
 
 ### Lua
 
 I use the official Win32 build of Lua 5.1.4:
 
-* LuaForWindows_v5.1.4-40.exe
+* LuaForWindows_v5.1.4-46.exe
 
 ### Ruby
 
-I use the official Win32 build of Ruby 2.0:
+I use the official Win32 build of Ruby 2.2.5:
 
-* rubyinstaller-2.0.0-p195.exe
+* rubyinstaller-2.2.5.exe
 
-However, Ruby 2.0 does not seem to work well with Microsoft Visual C++. One has to create a *config.h* for use with Visual C++. Assuming the standard installation path and Visual Studio 2012, this is what one needs (from Cygwin Bash in the Vim root):
+However, Ruby does not seem to work well with Microsoft Visual C++. One has to create a *config.h* for use with Visual C++. Assuming the standard installation path and Visual Studio 2012, this is what one needs (from Cygwin Bash in the Vim root):
 
-    mkdir /cygdrive/c/Ruby200/include/ruby-2.0.0/i386-mswin32_110
+    mkdir /cygdrive/c/Ruby22/include/ruby-2.2.0/i386-mswin32_110
     cp -p external/Ruby200/include/ruby-2.0.0/i386-mswin32_110/ruby/config.h \
-       /cygdrive/c/Ruby200/include/ruby-2.0.0/i386-mswin32_110/ruby/
+       /cygdrive/c/Ruby22/include/ruby-2.2.0/i386-mswin32_110/ruby/
 
 ### XPM
 
@@ -66,6 +71,6 @@ When building Vim, I launch *Developer Command Prompt for VS2012*, go to the "sr
 
 With the previous steps, you already know how to retrieve the latest source code of Vim and build it on Windows. The built executables and the updated run-time files are not in your Vim installation yet. Assuming GVIM for Windows is installed to the default path on 64-bit Windows ("C:\\Program Files (x86)\\Vim"), you need to launch a Cygwin Terminal with Administrator rights, go into the Vim directory, and type:
 
-    cp -p src/*vim.exe 'C:/Program Files (x86)/Vim/vim74/'
+    cp -p src/*vim.exe 'C:/Program Files (x86)/Vim/vim80/'
     runtime/update_vimruntime.sh
  
