@@ -12,11 +12,6 @@ Of course, you need Git in the beginning. I use the [Cygwin](http://cygwin.com/)
 
     git clone https://github.com/adah1972/vim.git
 
-The upstream relationship needs to be set up separately:
-
-    cd vim
-    ./prepare_sync.sh
-
 ## Set up the Build Environment
 
 Of course, first you need the compiler, Visual Studio. There are other dependencies as well, and I will describe in this section.
