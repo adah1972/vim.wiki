@@ -26,15 +26,9 @@ I use Perl 5.24, Python 2.7, and Tcl 8.6. All of them are downloaded from [Activ
 
 ### Python 3
 
-The Official Python 3.5.2 for Windows is used:
+The Official Python 3.6.5 for Windows is used:
 
-* python-3.5.2.exe
-
-### Lua
-
-I use the official Win32 build of Lua 5.1.4:
-
-* LuaForWindows_v5.1.4-46.exe
+* python-3.6.5.exe
 
 ### Ruby
 
