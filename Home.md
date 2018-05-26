@@ -2,7 +2,7 @@
 
 The purpose of this project is to build the latest version of [Vim](http://www.vim.org/) for Win32 quickly. I used to download the source code and then download and apply patches. With the Vim source code moving to GitHub, it really feels like a breeze.
 
-I used to build Vim with Visual Studio 2003 .NET. However, the **directx** feature of Vim requires a newer Visual C++ compiler. Without it, Unicode characters beyond the Basic Multilingual Plane (BMP) cannot be displayed. My experience also shows that there are some display refreshing problems with Vim on Windows, which do not occur when DirectX rendering is enabled. My current set-up is around Visual Studio 2012 (I have tested that it works with Visual Studio 2013 as well). If another Visual C++ compiler is used, you may need to adjust [build.bat][1].
+I used to build Vim with Visual Studio 2003 .NET. However, the **directx** feature of Vim requires a newer Visual C++ compiler. Without it, Unicode characters beyond the Basic Multilingual Plane (BMP) cannot be displayed. My experience also showed that some display refreshing problems might occur with Vim on Windows in some circumstances, which were eliminated when DirectX rendering was enabled. My current set-up is around Visual Studio 2013 (I started with Visual Studio 2012, and I see no reason why it would not still work). If another Visual C++ compiler is used, you may need to adjust [build.bat][1].
 
 [1]: https://github.com/adah1972/vim/blob/wyw-win32-build/src/build.bat
 
@@ -16,31 +16,32 @@ Of course, you need Git in the beginning. I use the [Cygwin](http://cygwin.com/)
 
 Of course, first you need the compiler, Visual Studio. There are other dependencies as well, and I will describe in this section.
 
-### Perl, Python 2, and Tcl
+### Perl and Python 2 (no Tcl)
 
-I use Perl 5.24, Python 2.7, and Tcl 8.6. All of them are downloaded from [ActiveState](http://www.activestate.com/). The exact version numbers I use can be seen from the file names:
+I use Perl 5.24 and Python 2.7, both downloaded from [ActiveState](http://www.activestate.com/). The exact version numbers I use can be seen from the file names:
 
 * ActivePerl-5.24.0.2400-MSWin32-x86-64int-300560.exe
 * ActivePython-2.7.10.12-win32-x86.msi
-* ActiveTcl8.6.4.1.299124-win32-ix86-threaded.exe
+
+I used to compile with Tcl support too. However, ActiveTcl 8.6.6 seems to conflict with my build environment (it would cause a compilation error), and ActiveTcl 8.6.4 no longer works with Vim 8.1. I personally do not use Tcl, so I did not try harder.
 
 ### Python 3
 
-The Official Python 3.6.5 for Windows is used:
+The [Official Python 3.6.5 for Windows](https://www.python.org/downloads/release/python-365/) is used:
 
 * python-3.6.5.exe
 
 ### Ruby
 
-I use the official Win32 build of Ruby 2.2.5:
+I use [RubyInstaller](https://rubyinstaller.org/) 2.4.4-1:
 
-* rubyinstaller-2.2.5.exe
+* rubyinstaller-2.4.4-1-x86.exe
 
-However, Ruby does not seem to work well with Microsoft Visual C++. One has to create a *config.h* for use with Visual C++. Assuming the standard installation path and Visual Studio 2012, this is what one needs (from Cygwin Bash in the Vim root):
+However, it does not work with Microsoft Visual C++ out of the box. One has to create a *config.h* for use with Visual C++. Assuming the standard installation path and Visual Studio 2013, this is what one needs (from Cygwin Bash in the Vim root):
 
-    mkdir /cygdrive/c/Ruby22/include/ruby-2.2.0/i386-mswin32_110
-    cp -p external/Ruby200/include/ruby-2.0.0/i386-mswin32_110/ruby/config.h \
-       /cygdrive/c/Ruby22/include/ruby-2.2.0/i386-mswin32_110/ruby/
+    mkdir /cygdrive/c/Ruby24/include/ruby-2.4.0/i386-mswin32_120
+    cp -p external/Ruby200/include/ruby-2.0.0/i386-mswin32_120/ruby/config.h \
+       /cygdrive/c/Ruby24/include/ruby-2.4.0/i386-mswin32_120/ruby/
 
 ### XPM
 
@@ -52,7 +53,7 @@ I can now update Vim (from Cygwin Terminal) with
 
     ./sync_vim.sh
 
-When building Vim, I launch *Developer Command Prompt for VS2012*, go to the "src" directory under the Vim root, and then type
+When building Vim, I launch *Developer Command Prompt for VS2013*, go to the "src" directory under the Vim root, and then type
 
     build.bat
 
