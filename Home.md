@@ -61,6 +61,6 @@ When building Vim, I launch *Developer Command Prompt for VS2013*, go to the "sr
 
 With the previous steps, you already know how to retrieve the latest source code of Vim and build it on Windows. The built executables and the updated run-time files are not in your Vim installation yet. Assuming GVIM for Windows is installed to the default path on 64-bit Windows ("C:\\Program Files (x86)\\Vim"), you need to launch a Cygwin Terminal with Administrator rights, go into the Vim directory, and type:
 
-    cp -p src/*vim.exe 'C:/Program Files (x86)/Vim/vim81/'
+    cp -p src/*vim.exe 'C:/Program Files (x86)/Vim/vim82/'
     runtime/update_vimruntime.sh
  
