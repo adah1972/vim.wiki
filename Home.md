@@ -16,32 +16,39 @@ Of course, you need Git in the beginning. I use the [Cygwin](http://cygwin.com/)
 
 Of course, first you need the compiler, Visual Studio. There are other dependencies as well, and I will describe in this section.
 
-### Perl and Python 2 (no Tcl)
+### Perl
 
-I use Perl 5.24 and Python 2.7, both downloaded from [ActiveState](http://www.activestate.com/). The exact version numbers I use can be seen from the file names:
+I use Perl 5.32 from [Strawberry Perl](https://strawberryperl.com/). The exact version numbers I use can be seen from the file name:
 
-* ActivePerl-5.24.0.2400-MSWin32-x86-64int-300560.exe
+* strawberry-perl-5.32.1.1-32bit.msi
+
+### Python 2
+
+I use Python 2.7 from [ActiveState](http://www.activestate.com/). The exact version numbers I use can be seen from the file name:
+
 * ActivePython-2.7.10.12-win32-x86.msi
-
-I used to compile with Tcl support too. However, ActiveTcl 8.6.6 seems to conflict with my build environment (it would cause a compilation error), and ActiveTcl 8.6.4 no longer works with Vim 8.1. I personally do not use Tcl, so I did not try harder.
 
 ### Python 3
 
-The [Official Python 3.6.5 for Windows](https://www.python.org/downloads/release/python-365/) is used:
+The [Official Python 3.10.5 for Windows](https://www.python.org/downloads/release/python-3105/) is used:
 
-* python-3.6.5.exe
+* python-3.10.5.exe
 
 ### Ruby
 
-I use [RubyInstaller](https://rubyinstaller.org/) 2.4.4-1:
+I use [RubyInstaller](https://rubyinstaller.org/) 3.0.4-1:
 
-* rubyinstaller-2.4.4-1-x86.exe
+* rubyinstaller-3.0.4-1-x86.exe
 
 However, it does not work with Microsoft Visual C++ out of the box. One has to create a *config.h* for use with Visual C++. Assuming the standard installation path and Visual Studio 2013, this is what one needs (from Cygwin Bash in the Vim root):
 
-    mkdir /cygdrive/c/Ruby24/include/ruby-2.4.0/i386-mswin32_120
-    cp -p external/Ruby200/include/ruby-2.0.0/i386-mswin32_120/ruby/config.h \
-       /cygdrive/c/Ruby24/include/ruby-2.4.0/i386-mswin32_120/ruby/
+    mkdir /cygdrive/c/Ruby30/include/ruby-3.0.0/i386-mswin32_120/ruby
+    cp -p external/Ruby300/include/ruby-3.0.0/i386-mswin32_120/ruby/config.h \
+       /cygdrive/c/Ruby30/include/ruby-3.0.0/i386-mswin32_120/ruby/
+
+### Libsodium
+
+[libsodium-1.0.18-msvc.zip](https://download.libsodium.org/libsodium/releases/libsodium-1.0.18-msvc.zip) is extracted to *C:\\Libraries*.
 
 ### XPM
 
