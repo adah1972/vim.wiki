@@ -2,7 +2,9 @@
 
 The purpose of this project is to build the latest version of [Vim](http://www.vim.org/) for Win32 quickly. I used to download the source code and then download and apply patches. With the Vim source code moving to GitHub, it really feels like a breeze.
 
-I used to build Vim with Visual Studio 2003 .NET. However, the **directx** feature of Vim requires a newer Visual C++ compiler. Without it, Unicode characters beyond the Basic Multilingual Plane (BMP) cannot be displayed. My experience also showed that some display refreshing problems might occur with Vim on Windows in some circumstances, which were eliminated when DirectX rendering was enabled. My current set-up is around Visual Studio 2013 (I started with Visual Studio 2012, and I see no reason why it would not still work). If another Visual C++ compiler is used, you may need to adjust [build.bat][1].
+~~I used to build Vim with Visual Studio 2003 .NET. However, the **directx** feature of Vim requires a newer Visual C++ compiler. Without it, Unicode characters beyond the Basic Multilingual Plane (BMP) cannot be displayed. My experience also showed that some display refreshing problems might occur with Vim on Windows in some circumstances, which were eliminated when DirectX rendering was enabled. My current set-up is around Visual Studio 2013 (I started with Visual Studio 2012, and I see no reason why it would not still work). If another Visual C++ compiler is used, you may need to adjust [build.bat][1].~~
+
+Vim currently requires Visual Studio 2015 or later, and I am using Visual Studio 2019 to build Vim.
 
 [1]: https://github.com/adah1972/vim/blob/wyw-win32-build/src/build.bat
 
@@ -52,7 +54,9 @@ However, it does not work with Microsoft Visual C++ out of the box. One has to c
 
 ### XPM
 
-The XPM version I use is under the "external" directory of Vim root. My [build.bat][1] assumes *xpm.zip* is extracted to *C:\\Libraries*.
+~~The XPM version I use is under the "external" directory of Vim root. My [build.bat][1] assumes *xpm.zip* is extracted to *C:\\Libraries*.~~
+
+After the requirement of Visual Studio 2015 or later, I have not found a working XPM binary yet. I guess it does not really matter....
 
 ## Synchronize and Build
 
