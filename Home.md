@@ -42,11 +42,11 @@ I use [RubyInstaller](https://rubyinstaller.org/) 3.0.4-1:
 
 * rubyinstaller-3.0.4-1-x86.exe
 
-However, it does not work with Microsoft Visual C++ out of the box. One has to create a *config.h* for use with Visual C++. Assuming the standard installation path and Visual Studio 2013, this is what one needs (from Cygwin Bash in the Vim root):
+However, it does not work with Microsoft Visual C++ out of the box. One has to create a *config.h* for use with Visual C++. Assuming the standard installation path and Visual Studio 2019, this is what one needs (from Cygwin Bash in the Vim root):
 
-    mkdir /cygdrive/c/Ruby30/include/ruby-3.0.0/i386-mswin32_120/ruby
-    cp -p external/Ruby300/include/ruby-3.0.0/i386-mswin32_120/ruby/config.h \
-       /cygdrive/c/Ruby30/include/ruby-3.0.0/i386-mswin32_120/ruby/
+    mkdir /cygdrive/c/Ruby30/include/ruby-3.0.0/i386-mswin32_140/ruby
+    cp -p external/Ruby300/include/ruby-3.0.0/i386-mswin32_140/ruby/config.h \
+       /cygdrive/c/Ruby30/include/ruby-3.0.0/i386-mswin32_140/ruby/
 
 ### Libsodium
 
