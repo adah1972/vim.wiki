@@ -2,9 +2,9 @@
 
 The purpose of this project is to build the latest version of [Vim](http://www.vim.org/) for Win32 quickly. I used to download the source code and then download and apply patches. With the Vim source code moving to GitHub, it really feels like a breeze.
 
-~~I used to build Vim with Visual Studio 2003 .NET. However, the **directx** feature of Vim requires a newer Visual C++ compiler. Without it, Unicode characters beyond the Basic Multilingual Plane (BMP) cannot be displayed. My experience also showed that some display refreshing problems might occur with Vim on Windows in some circumstances, which were eliminated when DirectX rendering was enabled. My current set-up is around Visual Studio 2013 (I started with Visual Studio 2012, and I see no reason why it would not still work). If another Visual C++ compiler is used, you may need to adjust [build.bat][1].~~
+~~I used to build Vim with Visual Studio 2003 .NET. However, the **directx** feature of Vim requires a newer Visual C++ compiler. Without it, Unicode characters beyond the Basic Multilingual Plane (BMP) cannot be displayed. My experience also showed that some display refreshing problems might occur with Vim on Windows in some circumstances, which were eliminated when DirectX rendering was enabled. My current set-up is around Visual Studio 2022 (I started with Visual Studio 2012, and I see no reason why it would not still work). If another Visual C++ compiler is used, you may need to adjust [build.bat][1].~~
 
-Vim currently requires Visual Studio 2015 or later, and I am using Visual Studio 2019 to build Vim.
+Vim currently requires Visual Studio 2015 or later, and I am using Visual Studio 2022 to build Vim.
 
 [1]: https://github.com/adah1972/vim/blob/wyw-win32-build/src/build.bat
 
@@ -38,15 +38,11 @@ The [Official Python 3.10.5 for Windows](https://www.python.org/downloads/releas
 
 ### Ruby
 
-I use [RubyInstaller](https://rubyinstaller.org/) 3.0.4-1:
+I use [RubyInstaller](https://rubyinstaller.org/) 3.2.2-1:
 
-* rubyinstaller-3.0.4-1-x86.exe
+* rubyinstaller-3.2.2-1-x86.exe
 
-However, it does not work with Microsoft Visual C++ out of the box. One has to create a *config.h* for use with Visual C++. Assuming the standard installation path and Visual Studio 2019, this is what one needs (from Cygwin Bash in the Vim root):
-
-    mkdir /cygdrive/c/Ruby30/include/ruby-3.0.0/i386-mswin32_140/ruby
-    cp -p external/Ruby300/include/ruby-3.0.0/i386-mswin32_140/ruby/config.h \
-       /cygdrive/c/Ruby30/include/ruby-3.0.0/i386-mswin32_140/ruby/
+However, it does not work with Microsoft Visual C++ out of the box. The build experience is so hacky that it is not even worth recording. I absolutely cannot guarantee its build quality.
 
 ### Libsodium
 
@@ -72,6 +68,6 @@ When building Vim, I launch *Developer Command Prompt for VS2013*, go to the "sr
 
 With the previous steps, you already know how to retrieve the latest source code of Vim and build it on Windows. The built executables and the updated run-time files are not in your Vim installation yet. Assuming GVIM for Windows is installed to the default path on 64-bit Windows ("C:\\Program Files (x86)\\Vim"), you need to launch a Cygwin Terminal with Administrator rights, go into the Vim directory, and type:
 
-    cp -p src/*vim.exe 'C:/Program Files (x86)/Vim/vim82/'
+    cp -p src/*vim.exe 'C:/Program Files (x86)/Vim/vim91/'
     runtime/update_vimruntime.sh
  
